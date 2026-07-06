@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='theme-color' content='#f5f5f7'><title>销售记录</title><style>*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--text2:#86868b;--text3:#6e6e73;--blue:#0071e3;--blue-light:#e8f0fe;--green:#34c759;--border:#d2d2d7}
+html,body{height:100%;font-family:-apple-system,Helvetica Neue,sans-serif;background:var(--bg);color:var(--text);font-size:17px;overflow:hidden;letter-spacing:-.01em}
+.page{display:none;height:100%;overflow-y:auto;padding:0 0 72px}.page.active{display:block}
+.header{background:var(--card);padding:52px 20px 16px;position:relative;border-bottom:1px solid var(--border)}
+.header h1{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.header p{font-size:13px;color:var(--text2);margin-top:2px}
+.header-btn{position:absolute;top:48px;left:4px;background:0 0;border:none;color:var(--blue);font-size:28px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}
+.home{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:40px 24px}
+.home-icon{text-align:center;font-size:64px;margin-bottom:16px}
+.home h1{text-align:center;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.home p{text-align:center;font-size:15px;color:var(--text2);margin-bottom:40px}
+.home-btn{background:var(--card);border-radius:16px;padding:20px 24px;display:flex;align-items:center;gap:16px;cursor:pointer;border:none;width:100%;text-align:left;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:12px}
+.home-btn:active{opacity:.85;transform:scale(.97)}
+.home-btn-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.ico-blue{background:#e8f0fe}.ico-green{background:#e8f8ee}
+.opt-row{display:flex;gap:10px;margin-bottom:16px;padding:0 16px}
+.opt-btn{flex:1;background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px 12px;text-align:center;cursor:pointer;font-size:15px;font-weight:500;color:var(--text);transition:all .2s}
+.opt-btn:active{opacity:.7}.opt-btn.sel{border-color:var(--blue);background:var(--blue-light);color:var(--blue)}
+.opt-btn .emoji{font-size:24px;display:block;margin-bottom:4px}
+.section-title{font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px;padding:0 20px}
+.form-i{width:calc(100% - 32px);margin:0 16px;padding:16px;border:1.5px solid var(--border);border-radius:14px;font-size:20px;font-weight:500;outline:0;background:var(--card);transition:border-color .2s}
+.form-i:focus{border-color:var(--blue)}.form-i::placeholder{color:var(--text3)}
+.str-list{background:var(--card);border-radius:14px;margin:0 16px 12px;border:1px solid var(--border)}
+.str-item{display:flex;justify-content:space-between;padding:14px 16px;cursor:pointer;border-bottom:1px solid #f0f0f0}
+.str-item:last-child{border-bottom:none}.str-item.sel{background:var(--blue-light)}
+.str-item .n{font-size:15px;font-weight:500}.str-item .c{font-size:13px;color:var(--text3)}
+.photo-grid{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px;margin-bottom:16px}
+.photo-t{width:76px;height:76px;border-radius:12px;overflow:hidden;position:relative;border:1px solid var(--border)}
+.photo-t img{width:100%;height:100%;object-fit:cover}
+.photo-t .del{position:absolute;top:-6px;right:-6px;width:22px;height:22px;background:#ff3b30;color:#fff;border-radius:50%;border:2px solid #fff;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.photo-add{width:76px;height:76px;border:1.5px dashed var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--text3);cursor:pointer;background:var(--card)}
+.btn-a{width:calc(100% - 32px);margin:0 16px 8px;padding:16px;border:none;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;transition:opacity .2s;display:block}
+.btn-a:active{opacity:.8}.btn-blue{background:var(--blue);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-out{background:var(--card);border:1.5px solid var(--border);color:var(--text)}
+.btn-sm{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:10px 16px;font-size:14px;font-weight:500;color:var(--blue);cursor:pointer;display:inline-block;margin-left:16px}
+.stats-tabs{display:flex;gap:8px;background:var(--card);padding:8px 16px;border-bottom:1px solid var(--border)}
+.stats-t{flex:1;text-align:center;padding:8px 4px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;border-radius:8px;transition:all .15s}
+.stats-t.act{background:var(--blue);color:#fff;font-weight:600}
+.stats-content{padding:16px}.stats-p{display:none}.stats-p.act{display:block}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card h3{font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px}
+.num{font-size:36px;font-weight:700;letter-spacing:-.03em;color:var(--text);line-height:1}
+.num .u{font-size:17px;font-weight:400;color:var(--text3);margin-left:2px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.row:last-child{border-bottom:none}.row .l{color:var(--text)}.row .v{font-weight:600}.row .v .u{font-weight:400;color:var(--text3);font-size:12px}
+.dp-bar{display:flex;gap:8px;margin-bottom:16px;align-items:center}
+.dp-bar input{flex:1;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:15px;outline:0;background:var(--card)}
+.dp-bar input:focus{border-color:var(--blue)}
+.mon-nav{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mon-nav button{background:var(--card);border:1.5px solid var(--border);width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;color:var(--text)}
+.mon-nav span{flex:1;text-align:center;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.empty{padding:60px 20px;text-align:center;color:var(--text3)}
+.empty .e{font-size:48px;display:block;margin-bottom:12px}
+.mod-over{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;align-items:flex-end;justify-content:center}
+.mod-over.show{display:flex}
+.mod-box{background:var(--card);border-radius:16px 16px 0 0;width:100%;max-width:440px;max-height:80vh;overflow-y:auto;padding:24px 20px calc(20px + env(safe-area-inset-bottom,0));animation:up .35s cubic-bezier(.22,1,.36,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mod-tit{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);color:#fff;padding:14px 28px;border-radius:12px;font-size:15px;z-index:300;opacity:0;pointer-events:none;max-width:85%;text-align:center}
+.toast.show{opacity:1;transition:opacity .25s}.export-btn{position:absolute;top:46px;right:12px;background:var(--blue);color:#fff;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:opacity .2s}.export-btn:active{opacity:.7}
+.det-item{padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+.det-item:last-child{border-bottom:none}.det-item .dm{display:flex;justify-content:space-between}
+.det-item .dm .amt{font-weight:600;color:var(--blue)}
+.det-photos{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.det-photos img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1px solid var(--border)}
+</style></head><body><div class='toast' id='toast'></div><div class='page active' id='home'><div class='home'><div class='home-icon'>📊</div><h1>销售记录</h1><p>记录每一笔，洞见每一天</p><div class='home-btns'><button class='home-btn' onclick='go("rec")'><div class='home-btn-icon ico-blue'>📝</div><div class='home-btn-text'><div class='l'>记录销售</div><div class='s'>录入金额、选择主播、拍摄照片</div></div><span style='color:var(--text3);font-size:20px;font-weight:300'>›</span></button><button class='home-btn' onclick='go("stats")'><div class='home-btn-icon ico-green'>📈</div><div class='home-btn-text'><div class='l'>查看统计</div><div class='s'>日统计、月统计、按地点分析</div></div><span style='color:var(--text3);font-size:20px;font-weight:300'>›</span></button></div></div></div><div class='page' id='rec'><div class='header'><button class='header-btn' onclick='go("home")'>‹ 返回</button><h1>记录销售</h1><p>填写销售信息</p></div><div class='record'><div id='r-loc'><div class='section-title' style='padding-top:20px'>销售地点</div><div class='opt-row'><div class='opt-btn' onclick='sL(this,"陶溪川")'><span class='emoji'>🏛️</span>陶溪川</div><div class='opt-btn' onclick='sL(this,"青年集")'><span class='emoji'>🎪</span>青年集</div></div></div><div id='r-typ' style='display:none'><div class='section-title'>客户类型</div><div class='opt-row'><div class='opt-btn' onclick='sT(this,"游客")'><span class='emoji'>🚶</span>游客</div><div class='opt-btn' onclick='sT(this,"主播")'><span class='emoji'>🎙️</span>主播</div></div></div><div id='r-str' style='display:none'><div class='section-title'>选择主播</div><div class='str-list' id='str-l'></div><button class='btn-sm' onclick='shAddStr()'>＋ 添加主播</button></div><div id='r-det' style='display:none'><div class='section-title' style='padding-top:20px'>销售金额</div><input class='form-i' id='amt' type='number' step='0.01' min='0' placeholder='¥ 0.00' inputmode='decimal'><div class='section-title' style='padding-top:16px'>照片（<span id='pc'>0</span>张）</div><div class='photo-grid' id='pg'><div class='photo-add' onclick='document.getElementById("pi").click()'>＋</div></div><input id='pi' type='file' accept='image/*' multiple style='display:none' onchange='hP(this)'><button class='btn-a btn-green' style='margin-top:8px' onclick='sv()'>✅ 保存记录</button></div></div></div><div class='page' id='stats'><div class='header' style='padding-bottom:12px'><button class='header-btn' onclick='go("home")'>‹ 返回</button><h1>销售统计</h1><p>数据分析一目了然</p><button class='export-btn' onclick='expExcel()'>⬇ 导出</button></div><div class='stats-tabs'><div class='stats-t act' onclick='sw("day")'>日统计</div><div class='stats-t' onclick='sw("mon")'>月统计</div><div class='stats-t' onclick='sw("txc")'>陶溪川</div><div class='stats-t' onclick='sw("qnj")'>青年集</div></div><div class='stats-content'><div class='stats-p act' id='p-day'><div class='dp-bar'><input type='date' id='dpk' onchange='rDay()'></div><div id='day-c'></div></div><div class='stats-p' id='p-mon'><div class='mon-nav'><button onclick='cM(-1)'>‹</button><span id='ml'></span><button onclick='cM(1)'>›</button></div><div id='mon-c'></div></div><div class='stats-p' id='p-txc'><div class='dp-bar'><input type='month' id='tx' onchange='rL()'></div><div id='txc-c'></div></div><div class='stats-p' id='p-qnj'><div class='dp-bar'><input type='month' id='qj' onchange='rL()'></div><div id='qnj-c'></div></div></div></div><div class='mod-over' id='m-str'><div class='mod-box'><div class='mod-tit'>🎙️ 添加主播</div><input class='form-i' id='ns' placeholder='输入主播姓名' style='margin-bottom:12px'><button class='btn-a btn-blue' onclick='aStr()'>添加</button><button class='btn-a btn-out' onclick='clM("m-str")'>取消</button></div></div><div class='mod-over' id='m-det'><div class='mod-box'><div class='mod-tit' id='dt'>📋 记录详情</div><div id='dl'></div><button class='btn-a btn-out' onclick='clM("m-det")' style='margin-top:8px'>关闭</button></div></div><script>
+// === DB ===
+const _DB='SV',_V=1;let _db=null;
+function oDB(){return new Promise((a,b)=>{const r=indexedDB.open(_DB,_V);
+r.onupgradeneeded=e=>{const d=e.target.result;
+if(!d.objectStoreNames.contains('r')){const s=d.createObjectStore('r',{keyPath:'i'});
+s.createIndex('d','d');s.createIndex('l','l');s.createIndex('t','t');s.createIndex('s','s');s.createIndex('m','m')}
+if(!d.objectStoreNames.contains('st'))d.createObjectStore('st',{keyPath:'n'})};
+r.onsuccess=e=>{_db=e.target.result;a()};r.onerror=e=>b(e.error)})}
+function _G(s){return new Promise((a,b)=>{const t=_db.transaction(s,'readonly'),r=t.objectStore(s).getAll();
+r.onsuccess=()=>a(r.result);r.onerror=e=>b(e.error)})}
+function _A(s,d){return new Promise((a,b)=>{const t=_db.transaction(s,'readwrite');
+t.objectStore(s).put(d);t.oncomplete=()=>a();t.onerror=e=>b(e.error)})}
+function _id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function _td(){return new Date().toISOString().slice(0,10)}
+function _tm(){return new Date().toISOString().slice(0,7)}
+function _fd(d){const t=new Date(d);return (t.getMonth()+1)+'月'+t.getDate()+'日'}
+function _ts(m){const t=document.getElementById('toast');t.textContent=m;
+t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000)}
+function shM(i){document.getElementById(i).classList.add('show')}
+function clM(i){document.getElementById(i).classList.remove('show')}
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(p).classList.add('active');
+if(p==='stats'){rf()}if(p==='rec'){rst()}}
+
+// === Record ===
+let _S={l:'',t:'',s:''};
+function sL(el,l){document.querySelectorAll('#r-loc .opt-btn').forEach(b=>b.classList.remove('sel'));
+el.classList.add('sel');_S.l=l;document.getElementById('r-typ').style.display='block'}
+function sT(el,t){document.querySelectorAll('#r-typ .opt-btn').forEach(b=>b.classList.remove('sel'));
+el.classList.add('sel');_S.t=t;
+if(t==='主播'){document.getElementById('r-str').style.display='block';lStr()}
+else{_S.s='';document.getElementById('r-str').style.display='none';document.getElementById('r-det').style.display='block'}}
+function sStr(n){document.querySelectorAll('.str-item').forEach(i=>i.classList.remove('sel'));
+const el=document.querySelector(`[data-n="${n.replace(/'/g,"\\u0027")}"]`);
+if(el)el.classList.add('sel');_S.s=n;document.getElementById('r-det').style.display='block'}
+async function lStr(){const l=document.getElementById('str-l'),ss=await _G('st'),all=await _G('r'),cnt={};
+all.forEach(r=>{if(r.s)cnt[r.s]=(cnt[r.s]||0)+1});
+if(!ss.length){l.innerHTML='<div class="empty" style="background:var(--card);border-radius:14px;margin:0 16px 12px;padding:20px"><p style="color:var(--text3)">暂无主播，请添加</p></div>';return}
+l.innerHTML=ss.map(x=>'<div class="str-item'+(x.n===_S.s?' sel':'')+'" data-n="'+x.n.replace(/'/g,'\\u0027')+'" onclick="sStr(\''+x.n.replace(/'/g,'\\u0027')+'\')"><span class="n">'+x.n+'</span><span class="c">'+(cnt[x.n]||0)+'笔</span></div>').join('')}
+function shAddStr(){document.getElementById('ns').value='';shM('m-str');setTimeout(()=>document.getElementById('ns').focus(),300)}
+async function aStr(){const n=document.getElementById('ns').value.trim();if(!n){_ts('请输入姓名');return}
+try{await _A('st',{n,at:new Date().toISOString()});clM('m-str');_ts('已添加 '+n);lStr()}catch(e){_ts('添加失败')}}
+let _PU=[];
+function hP(inp){const f=inp.files;if(!f.length)return;
+for(let p of f){if(p.size>5*1024*1024){_ts('图片过大（限5MB）');continue}
+const r=new FileReader();r.onload=e=>{_PU.push(e.target.result);rP()};r.readAsDataURL(p)}inp.value=''}
+function rP(i){if(i!==undefined){_PU.splice(i,1);rP();return}
+const a=document.getElementById('pg'),c=document.getElementById('pc');c.textContent=_PU.length;
+let h=_PU.map((u,i)=>'<div class="photo-t"><img src="'+u+'" alt=""><button class="del" onclick="rP('+i+')">x</button></div>').join('');
+h+='<div class="photo-add" onclick="document.getElementById(\'pi\').click()">+</div>';a.innerHTML=h}
+async function sv(){const amt=parseFloat(document.getElementById('amt').value);
+if(!amt||amt<=0){_ts('请输入金额');return}
+const rec={i:_id(),d:_td(),m:_tm(),l:_S.l,t:_S.t,s:_S.t==='主播'?_S.s:'',a:amt,at:new Date().toISOString()};
+if(_PU.length>0){rec.pc=_PU.length;const th=[];for(let u of _PU)th.push(await _cmp(u,200));rec.pt=th}
+try{await _A('r',rec);_PU.length=0;rP();document.getElementById('amt').value='';rst();_ts('已保存 '+rec.l+' '+rec.t+' ¥'+rec.a.toFixed(2))}catch(e){_ts('保存失败')}}
+function _cmp(u,ms){return new Promise(a=>{const i=new Image();
+i.onload=()=>{const c=document.createElement('canvas');let w=i.width,h=i.height;
+if(w>ms){h=h*ms/w;w=ms}if(h>ms){w=w*ms/h;h=ms}c.width=w;c.height=h;
+c.getContext('2d').drawImage(i,0,0,w,h);a(c.toDataURL('image/jpeg',0.6))};i.src=u})}
+function rst(){_S.l='';_S.t='';_S.s='';_PU.length=0;rP();
+document.querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('sel'));
+document.getElementById('r-typ').style.display='none';document.getElementById('r-str').style.display='none';
+document.getElementById('r-det').style.display='none';document.getElementById('amt').value=''}
+// === Stats ===
+let _MO=0;
+function sw(t){const m={day:0,mon:1,txc:2,qnj:3};
+document.querySelectorAll('.stats-t').forEach(x=>x.classList.remove('act'));
+document.querySelectorAll('.stats-p').forEach(x=>x.classList.remove('act'));
+document.querySelectorAll('.stats-t')[m[t]].classList.add('act');
+document.getElementById('p-'+t).classList.add('act');
+if(t==='day')rDay();else if(t==='mon')rMon();else rL()}
+function rf(){const dp=document.getElementById('dpk');if(!dp.value)dp.value=_td();
+['tx','qj'].forEach(i=>{const e=document.getElementById(i);if(!e.value)e.value=_tm()});
+const a=document.querySelector('.stats-t.act');if(a)a.click();else sw('day')}
+
+async function rDay(){const d=document.getElementById('dpk').value||_td(),all=await _G('r'),rs=all.filter(r=>r.d===d);
+const el=document.getElementById('day-c');if(!rs.length){el.innerHTML='<div class="empty"><span class="e">📭</span><p>当天暂无记录</p></div>';return}
+const tot=rs.reduce((s,r)=>s+r.a,0),tx=rs.filter(r=>r.l==='陶溪川').reduce((s,r)=>s+r.a,0);
+const qj=rs.filter(r=>r.l==='青年集').reduce((s,r)=>s+r.a,0),yk=rs.filter(r=>r.t==='游客').reduce((s,r)=>s+r.a,0);
+const zb=rs.filter(r=>r.t==='主播').reduce((s,r)=>s+r.a,0),sm={};
+rs.filter(r=>r.t==='主播'&&r.s).forEach(r=>{if(!sm[r.s])sm[r.s]={c:0,a:0};sm[r.s].c++;sm[r.s].a+=r.a});
+let sh='';const so=Object.entries(sm).sort((a,b)=>b[1].a-a[1].a);
+if(so.length)sh=so.map(([n,d]) => '<div class="row"><span class="l">🎙️ '+n+'</span><span class="v">'+d.a.toFixed(2)+'<span class="u">元</span></span></div>').join('');
+el.innerHTML='<div class="card"><h3>📅 '+_fd(d)+' 销售汇总</h3><div class="num">'+tot.toFixed(2)+'<span class="u">元</span></div><div style="margin-top:16px"><div class="row"><span class="l">🏛️ 陶溪川</span><span class="v">'+tx.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🎪 青年集</span><span class="v">'+qj.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🚶 游客</span><span class="v">'+yk.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🎙️ 主播</span><span class="v">'+zb.toFixed(2)+'<span class="u">元</span></span></div></div></div>'+(sh?'<div class="card"><h3>🎙️ 主播明细</h3>'+sh+'</div>':'')+'<div class="card" id="dl-'+d+'"></div>';
+const dc=document.getElementById('dl-'+d);
+dc.innerHTML='<h3>📋 记录明细</h3>'+rs.sort((a,b)=>b.at.localeCompare(a.at)).slice(0,50).map(r =>
+  '<div class="row" data-id="'+r.i+'"><span class="l">'+(r.t==='主播'?'🎙️ ':'🚶 ')+r.l+(r.s?' · '+r.s:'')+'</span><span class="v">'+r.a.toFixed(2)+'<span class="u">元</span></span></div>').join('');
+dc.querySelectorAll('[data-id]').forEach(x=>x.onclick=function(){shD(this.dataset.id)})}
+async function rMon(){const d=new Date();d.setMonth(d.getMonth()+_MO);
+const m=d.toISOString().slice(0,7);document.getElementById('ml').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月';
+const all=await _G('r'),rs=all.filter(r=>r.m===m);const el=document.getElementById('mon-c');
+if(!rs.length){el.innerHTML='<div class="empty"><span class="e">📭</span><p>当月暂无记录</p></div>';return}
+const tot=rs.reduce((s,r)=>s+r.a,0),cnt=rs.length,tx=rs.filter(r=>r.l==='陶溪川').reduce((s,r)=>s+r.a,0);
+const qj=rs.filter(r=>r.l==='青年集').reduce((s,r)=>s+r.a,0),yk=rs.filter(r=>r.t==='游客').reduce((s,r)=>s+r.a,0);
+const zb=rs.filter(r=>r.t==='主播').reduce((s,r)=>s+r.a,0),sm={},dm={};
+rs.filter(r=>r.t==='主播'&&r.s).forEach(r=>{if(!sm[r.s])sm[r.s]={c:0,a:0};sm[r.s].c++;sm[r.s].a+=r.a});
+rs.forEach(r=>{if(!dm[r.d])dm[r.d]={c:0,a:0};dm[r.d].c++;dm[r.d].a+=r.a});
+let sh='';const so=Object.entries(sm).sort((a,b)=>b[1].a-a[1].a);
+if(so.length)sh=so.map(([n,d])=>'<div class="row"><span class="l">🎙️ '+n+'</span><span class="v">'+d.c+'笔 / '+d.a.toFixed(2)+'<span class="u">元</span></span></div>').join('');
+el.innerHTML='<div class="card"><h3>📊 月度汇总</h3><div class="num">'+tot.toFixed(2)+'<span class="u">元</span></div><div style="margin-top:4px;font-size:14px;color:var(--text3)">共 '+cnt+' 笔</div><div style="margin-top:16px"><div class="row"><span class="l">🏛️ 陶溪川</span><span class="v">'+tx.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🎪 青年集</span><span class="v">'+qj.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🚶 游客</span><span class="v">'+yk.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🎙️ 主播</span><span class="v">'+zb.toFixed(2)+'<span class="u">元</span></span></div></div></div>'+(sh?'<div class="card"><h3>🎙️ 主播排行</h3>'+sh+'</div>':'')+'<div class="card"><h3>📅 每日明细</h3>'+Object.entries(dm).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,data])=>'<div class="row"><span class="l">'+_fd(d)+'</span><span class="v">'+data.c+'笔 / '+data.a.toFixed(2)+'<span class="u">元</span></span></div>').join('')+'</div>'}
+function cM(v){_MO+=v;rMon()}
+
+async function rL(){const tM=document.getElementById('tx').value||_tm(),qM=document.getElementById('qj').value||_tm(),all=await _G('r');
+_rL('txc',all.filter(r=>r.l==='陶溪川'&&r.m===tM),tM,'陶溪川');_rL('qnj',all.filter(r=>r.l==='青年集'&&r.m===qM),qM,'青年集')}
+function _rL(loc,rs,mon,ln){const el=document.getElementById(loc+'-c');if(!rs.length){el.innerHTML='<div class="empty"><span class="e">📭</span><p>'+ln+'暂无记录</p></div>';return}
+const tot=rs.reduce((s,r)=>s+r.a,0),cnt=rs.length,yk=rs.filter(r=>r.t==='游客').reduce((s,r)=>s+r.a,0);
+const zb=rs.filter(r=>r.t==='主播').reduce((s,r)=>s+r.a,0),sm={};
+rs.filter(r=>r.t==='主播'&&r.s).forEach(r=>{if(!sm[r.s])sm[r.s]={c:0,a:0};sm[r.s].c++;sm[r.s].a+=r.a});
+let sh='';const so=Object.entries(sm).sort((a,b)=>b[1].a-a[1].a);
+if(so.length)sh=so.map(([n,d])=>'<div class="row"><span class="l">🎙️ '+n+'</span><span class="v">'+d.a.toFixed(2)+'<span class="u">元</span></span></div>').join('');
+el.innerHTML='<div class="card"><h3>🏪 '+ln+' / '+mon+'</h3><div class="num">'+tot.toFixed(2)+'<span class="u">元</span></div><div style="margin-top:4px;font-size:14px;color:var(--text3)">共 '+cnt+' 笔</div><div style="margin-top:16px"><div class="row"><span class="l">🚶 游客</span><span class="v">'+yk.toFixed(2)+'<span class="u">元</span></span></div><div class="row"><span class="l">🎙️ 主播</span><span class="v">'+zb.toFixed(2)+'<span class="u">元</span></span></div></div></div>'+(sh?'<div class="card"><h3>🎙️ 主播明细</h3>'+sh+'</div>':'')+'<div class="card" id="l-'+loc+'"></div>';
+const dc=document.getElementById('l-'+loc);
+dc.innerHTML='<h3>📋 记录明细</h3>'+rs.sort((a,b)=>b.at.localeCompare(a.at)).slice(0,50).map(r=>
+  '<div class="row" data-id="'+r.i+'"><span class="l">'+(r.t==='主播'?'🎙️ ':'🚶 ')+r.t+(r.s?' · '+r.s:'')+'</span><span class="v">'+r.a.toFixed(2)+'<span class="u">元</span></span></div>').join('');
+dc.querySelectorAll('[data-id]').forEach(x=>x.onclick=function(){shD(this.dataset.id)})}
+
+async function shD(id){const all=await _G('r'),r=all.find(x=>x.i===id);if(!r){_ts('记录不存在');return}
+document.getElementById('dt').textContent='📋 '+r.d+' 销售详情';
+let ph='';if(r.pt&&r.pt.length)ph='<div class="det-photos">'+r.pt.map(u=>'<img src="'+u+'" alt="">').join('')+'</div>';
+document.getElementById('dl').innerHTML='<div class="det-item"><div class="dm"><span>📍 地点</span><span>'+r.l+'</span></div></div><div class="det-item"><div class="dm"><span>👤 类型</span><span>'+(r.t==='主播'?'🎙️ ':'🚶 ')+r.t+'</span></div></div>'+(r.s?'<div class="det-item"><div class="dm"><span>🎙️ 主播</span><span>'+r.s+'</span></div></div>':'')+'<div class="det-item"><div class="dm"><span>💰 金额</span><span class="amt">¥'+r.a.toFixed(2)+'</span></div></div>'+(ph?'<div class="det-item">'+ph+'</div>':'')+'<div class="det-item"><div class="dm" style="font-size:12px;color:var(--text3)"><span>🕐 '+new Date(r.at).toLocaleString()+'</span></div></div>';shM('m-det')}
+
+oDB().then(()=>{document.getElementById('dpk').value=_td();document.getElementById('tx').value=_tm();document.getElementById('qj').value=_tm();const d=new Date();document.getElementById('ml').textContent=d.getFullYear()+'年'+(d.getMonth()+1)+'月'}).catch(e=>{_ts('初始化失败')});
+
+async function expExcel(){
+  const tab=document.querySelector('.stats-t.act');
+  const tabName=tab?tab.textContent.trim():'数据';
+  const all=await _G('r');
+  let data=[['日期','地点','类型','主播','金额(元)','记录时间']];
+  let records=[];
+  if(tabName.includes('日统计')){
+    const d=document.getElementById('dpk').value||_td();
+    records=all.filter(r=>r.d===d);
+  }else if(tabName.includes('月统计')){
+    const d=new Date();d.setMonth(d.getMonth()+_MO);
+    const m=d.toISOString().slice(0,7);
+    records=all.filter(r=>r.m===m);
+  }else if(tabName==='陶溪川'){
+    const m=document.getElementById('tx').value||_tm();
+    records=all.filter(r=>r.l==='陶溪川'&&r.m===m);
+  }else if(tabName==='青年集'){
+    const m=document.getElementById('qj').value||_tm();
+    records=all.filter(r=>r.l==='青年集'&&r.m===m);
+  }else{records=all}
+  records.sort((a,b)=>b.at.localeCompare(a.at)).forEach(r=>{
+    data.push([r.d,r.l,r.t,r.s||'',r.a,new Date(r.at).toLocaleString()]);
+  });
+  let csv=data.map(row=>row.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');
+  csv='\ufeff'+csv;
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);
+  link.download='销售数据_'+new Date().toISOString().slice(0,10)+'.csv';link.click();
+  URL.revokeObjectURL(link.href);
+  _ts('✅ 已导出 '+records.length+' 条记录')
+}
+</script>
+<div class='bottom-nav'>
+  <div class='nav-i' onclick='go("home")'><span class='ic'>🏠</span>首页</div>
+  <div class='nav-i' onclick='go("rec")'><span class='ic'>📝</span>记录</div>
+  <div class='nav-i' onclick='go("stats")'><span class='ic'>📊</span>统计</div>
+</div></body>
+</html>
